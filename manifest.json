@@ -1,0 +1,12 @@
+{
+  "name": "MangaThaiReader",
+  "short_name": "MangaThai",
+  "description": "อ่านมังงะในแบบของคุณ",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101114",
+  "theme_color": "#101114",
+  "icons": []
+}

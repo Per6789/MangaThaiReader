@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="MangaThaiReader — อ่านมังงะในแบบของคุณ">
+  <title>MangaThaiReader — อ่านมังงะ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="MangaThaiReader หน้าแรก"><span class="brand-mark">読</span><span>Manga<span class="brand-accent">Thai</span>Reader</span></a>
+    <nav class="main-nav" aria-label="เมนูหลัก">
+      <a class="nav-link active" href="#home">หน้าแรก</a>
+      <a class="nav-link" href="#library">คลังมังงะ</a>
+      <a class="nav-link" href="#favorites">รายการโปรด</a>
+    </nav>
+    <div class="top-actions">
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ค้นหามังงะ..." aria-label="ค้นหามังงะ"></label>
+      <button class="icon-btn" id="themeToggle" aria-label="เปลี่ยนธีม" title="เปลี่ยนธีม">☼</button>
+      <button class="avatar" aria-label="โปรไฟล์">P</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> พื้นที่ของคนรักมังงะ</p>
+        <h1>เรื่องราวดี ๆ< br>เริ่มต้นที่ <span>หน้าถัดไป</span></h1>
+        <p class="hero-description">ค้นพบเรื่องโปรดของคุณ แล้วดำดิ่งไปกับทุกหน้าที่รอให้เปิดอ่าน</p>
+        <div class="hero-actions"><a class="button primary" href="#library">เลือกอ่านเลย <span>→</span></a><button class="button ghost" id="uploadOpen">＋ เพิ่มเรื่องของฉัน</button></div>
+        <div class="hero-meta"><span>📚 <b id="countLabel">6</b> เรื่องแนะนำ</span><span>✦ อัปเดตทุกสัปดาห์</span></div>
+      </div>
+      <div class="hero-art" aria-label="ภาพประกอบมังงะ"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-sun"></div><div class="hero-character">影</div><div class="hero-tag tag-top">NEW CHAPTER</div><div class="hero-tag tag-bottom">อ่านได้ทุกที่</div><span class="spark spark-a">✦</span><span class="spark spark-b">✧</span></div>
+    </section>
+
+    <section class="continue-section wrap" id="continueSection">
+      <div class="section-heading"><div><p class="eyebrow">กลับมาอ่านต่อ</p><h2>อ่านค้างไว้ <span class="heading-dash"></span></h2></div><button class="text-button" id="continueButton">อ่านต่อ <span>→</span></button></div>
+      <article class="continue-card" id="continueCard"></article>
+    </section>
+
+    <section class="library-section wrap" id="library">
+      <div class="section-heading library-heading"><div><p class="eyebrow">เลือกเรื่องที่ใช่</p><h2>มังงะน่าอ่าน</h2></div><div class="filters" role="group" aria-label="กรองประเภทมังงะ"><button class="filter active" data-genre="ทั้งหมด">ทั้งหมด</button><button class="filter" data-genre="แอ็กชัน">แอ็กชัน</button><button class="filter" data-genre="แฟนตาซี">แฟนตาซี</button><button class="filter" data-genre="โรแมนซ์">โรแมนซ์</button></div></div>
+      <div class="manga-grid" id="mangaGrid"></div>
+      <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>ยังไม่เจอเรื่องนี้</h3><p>ลองเปลี่ยนคำค้นหาหรือเลือกประเภทอื่นดูนะ</p></div>
+    </section>
+    <section class="favorites-section wrap" id="favorites"><div class="section-heading"><div><p class="eyebrow">เก็บไว้ในใจ</p><h2>รายการโปรด</h2></div></div><div class="favorite-list" id="favoriteList"><p class="muted">กดหัวใจบนปกเรื่องที่ชอบ เพื่อเพิ่มไว้ที่นี่</p></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#home"><span class="brand-mark">読</span><span>Manga<span class="brand-accent">Thai</span>Reader</span></a><p>เรื่องราวของคุณ อ่านในแบบของคุณ</p><span class="footer-note">ข้อมูลและรายการอ่านจะบันทึกไว้ในอุปกรณ์นี้</span></footer>
+
+  <dialog id="readerDialog" class="reader-dialog"><div class="reader-shell"><header class="reader-top"><button class="reader-close" id="readerClose" aria-label="ปิดหน้าการอ่าน">✕</button><div class="reader-title"><small id="readerSeries">MangaThaiReader</small><strong id="readerChapter">บทที่ 1</strong></div><div class="reader-tools"><select id="chapterSelect" aria-label="เลือกบท"></select><button class="reader-tool" id="readerSettings" title="ตั้งค่าการอ่าน">Aa</button></div></header><div class="reader-content" id="readerContent"></div><footer class="reader-bottom"><button class="button ghost" id="prevPage">← ก่อนหน้า</button><span id="pageLabel">หน้า 1 / 4</span><button class="button primary" id="nextPage">ถัดไป →</button></footer></div></dialog>
+
+  <dialog id="uploadDialog" class="upload-dialog"><form id="uploadForm" method="dialog"><button type="button" class="modal-close" id="uploadClose" aria-label="ปิด">✕</button><p class="eyebrow">เพิ่มเข้าคลังส่วนตัว</p><h2>นำเข้ามังงะของคุณ</h2><p class="muted">เลือกภาพหน้ามังงะจากอุปกรณ์ ภาพจะอยู่ในเครื่องนี้เท่านั้น</p><label class="field-label">ชื่อเรื่อง<input id="uploadTitle" required maxlength="60" placeholder="เช่น เรื่องราวของฉัน"></label><label class="field-label">ประเภท<select id="uploadGenre"><option>แฟนตาซี</option><option>แอ็กชัน</option><option>โรแมนซ์</option><option>ดราม่า</option></select></label><label class="file-drop" for="uploadFiles"><span>＋</span><b>เลือกภาพหน้ามังงะ</b><small>รองรับ JPG, PNG, WEBP · เลือกได้หลายภาพ</small><input id="uploadFiles" type="file" accept="image/*" multiple required></label><p class="file-status" id="fileStatus">ยังไม่ได้เลือกไฟล์</p><button class="button primary submit-button" type="submit">เพิ่มเข้าคลัง</button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
